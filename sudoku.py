@@ -133,12 +133,30 @@ def dar_pista(tablero_juego, tablero_inicial):
     """
     pass
 
+def _formatear_tiempo(tiempo):
+    if tiempo is None:
+        return "Sin registro"
+    return f"{tiempo:.2f} s"
+
 
 def mostrar_estadisticas(estadisticas):
-    """
-    Muestra partidas jugadas, ganadas, errores totales y mejores tiempos por dificultad.
-    """
-    pass
+    jugadas = estadisticas.get("partidas_jugadas", 0)
+    ganadas = estadisticas.get("partidas_ganadas", 0)
+    errores = estadisticas.get("errores_totales", 0)
+
+    t_facil = _formatear_tiempo(estadisticas.get("mejor_tiempo_facil"))
+    t_medio = _formatear_tiempo(estadisticas.get("mejor_tiempo_medio"))
+    t_dificil = _formatear_tiempo(estadisticas.get("mejor_tiempo_dificil"))
+
+    print("\n--- ESTADISTICAS ---")
+    print(f"Partidas jugadas : {jugadas}")
+    print(f"Partidas ganadas : {ganadas}")
+    print(f"Errores totales  : {errores}")
+    print("Mejores tiempos:")
+    print(f"  - Facil   : {t_facil}")
+    print(f"  - Medio   : {t_medio}")
+    print(f"  - Dificil : {t_dificil}")
+ 
 
 
 # ============================================
